@@ -5,7 +5,7 @@ import (
 	"net/http"
 )
 
-var msg string = ""
+var msg string = "No messages yet"
 var mux = http.NewServeMux()
 
 func main() {
