@@ -295,3 +295,6 @@ code {
         border-right-color: var(--border);
     }
 }
+.msg {
+  white-space: pre-wrap;
+}
