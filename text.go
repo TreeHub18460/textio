@@ -19,6 +19,19 @@ var msg = []string{}
 var mux = http.NewServeMux()
 
 func main() {
+	errthing := new_usr("Sean", "Hi")
+	if errthing != nil {
+		fmt.Println(errthing)
+		return
+	}
+	fmt.Println(usrs["Sean"].name)
+	fmt.Println(usrs["Sean"].pass)
+	fmt.Println(usrs["Sean"].salt)
+	errthing1 := new_usr("Sean", "Hi")
+	if errthing1 != nil {
+		fmt.Println(errthing1)
+		return
+	}
 	fmt.Println("Enter a password")
 	reader := bufio.NewReader(os.Stdin)
 	password, _ = reader.ReadString('\n')
