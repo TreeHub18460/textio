@@ -2,7 +2,9 @@ package main
 
 import (
 	"bufio"
+	"crypto/sha256"
 	"encoding/base64"
+	"encoding/hex"
 	"fmt"
 	"log"
 	"net/http"
@@ -28,7 +30,10 @@ func main() {
 	}
 	rootsaltstring = base64.StdEncoding.EncodeToString(rootsalt)
 	password = rootsaltstring + password
-	fmt.Println("password new: " + password)
+	passwordBytes := sha256.Sum256([]byte(password))
+	fmt.Println("password with salt: " + password)
+	password = hex.EncodeToString(passwordBytes[:])
+	fmt.Println("password with sha: " + password)
 	mux.HandleFunc("/send", send_message)
 	mux.HandleFunc("/view", viewMsg)
 	mux.HandleFunc("/rm", remove_msg)

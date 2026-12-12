@@ -1,6 +1,8 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -37,6 +39,10 @@ func send_message(w http.ResponseWriter, r *http.Request) {
 func remove_msg(w http.ResponseWriter, r *http.Request) {
 	user, pass, ok := r.BasicAuth()
 	pass = rootsaltstring + pass
+	fmt.Println("pass with salt: " + pass)
+	passbytes := sha256.Sum256([]byte(pass))
+	pass = hex.EncodeToString(passbytes[:])
+	fmt.Println("pass sha: " + pass)
 	if !ok || user != "admin" || pass != password {
 		w.Header().Set("WWW-Authenticate", `Basic realm="Restricted"`)
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
